@@ -1,0 +1,1015 @@
+/* ==========================================================================
+   DTBO Pvt. Ltd. — "Architectural Minimal" Shared Design System
+   Owner: Aditya Gupta
+   Shared by: index.html, services.html, service-detail.html, about.html,
+              contact.html
+   Swap official DTBO brand values from :root in one place.
+   ========================================================================== */
+
+:root {
+  /* --- Brand & Accent Colors (60-30-10 balance) --- */
+  --dtbo-primary: #1E2428;
+  --dtbo-primary-dark: #14191C;
+  --dtbo-accent: #2C5F66;
+  --dtbo-accent-hover: #214A50;
+  --dtbo-teal-dark-bg: #6EA3AA;
+  --dtbo-footer-icon-tint: #9EC4C9;
+  --dtbo-soft-tint: #EDF2F3;
+
+  /* --- Surfaces & Neutrals --- */
+  --dtbo-bg-main: #FFFFFF;
+  --dtbo-bg-alt: #F6F5F2;
+  --dtbo-text-body: #22272B;
+  --dtbo-text-muted: #52595E;
+  --dtbo-border: #DFE0DC;
+  --dtbo-border-hover: #C8CBC6;
+
+  /* --- Placeholder & Form Feedback --- */
+  --dtbo-badge-bg: #FEF3C7;
+  --dtbo-badge-text: #92400E;
+  --dtbo-badge-border: #FCD34D;
+  --dtbo-form-error: #B42318;
+
+  /* --- Footer Colors --- */
+  --dtbo-footer-text: #D6DADA;
+  --dtbo-footer-muted: #C5CBCB;
+  --dtbo-footer-divider: rgba(255, 255, 255, 0.14);
+  --dtbo-footer-social-border: rgba(255, 255, 255, 0.22);
+
+  /* --- Derived Alpha Helpers (strictly from locked palette) --- */
+  --dtbo-focus-ring-accent: rgba(44, 95, 102, 0.16);
+  --dtbo-focus-ring-error: rgba(180, 35, 24, 0.16);
+  --dtbo-btn-outline-light-border: rgba(255, 255, 255, 0.45);
+  --dtbo-btn-outline-light-hover-bg: rgba(255, 255, 255, 0.12);
+
+  /* --- Typography --- */
+  --dtbo-font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --dtbo-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --dtbo-h1-size: clamp(1.9rem, 4.2vw, 3rem);
+  --dtbo-h2-size: clamp(1.6rem, 3vw, 2.15rem);
+  --dtbo-h3-size: 1.25rem;
+  --dtbo-body-size: 1rem;       /* 16px */
+  --dtbo-caption-size: 0.875rem; /* 14px */
+  --dtbo-eyebrow-size: 0.8125rem; /* 13px */
+
+  /* --- Layout & Spacing (8px grid) --- */
+  --dtbo-navbar-height: 70px;
+  --dtbo-section-py-desktop: 72px;
+  --dtbo-section-py-mobile: 52px;
+  --dtbo-card-p-desktop: 28px 24px;
+  --dtbo-card-p-mobile: 22px 18px;
+
+  /* --- Border Radii --- */
+  --dtbo-radius-tag: 4px;
+  --dtbo-radius-input: 6px;
+  --dtbo-radius-btn: 8px;
+  --dtbo-radius-icon: 10px;
+  --dtbo-radius-card: 14px;
+  --dtbo-radius-banner: 18px;
+  --dtbo-radius-pill: 999px;
+
+  /* --- Shadows --- */
+  --dtbo-shadow-header: 0 2px 8px rgba(30, 36, 40, 0.06);
+  --dtbo-shadow-btn-primary: 0 6px 16px rgba(44, 95, 102, 0.24);
+  --dtbo-shadow-card-hover: 0 10px 28px rgba(30, 36, 40, 0.09);
+
+  /* --- Transitions --- */
+  --dtbo-transition: 0.22s ease;
+
+  /* --- Align Bootstrap 5 form states with locked palette --- */
+  --bs-body-font-family: var(--dtbo-font-body);
+  --bs-body-color: var(--dtbo-text-body);
+  --bs-body-bg: var(--dtbo-bg-main);
+  --bs-primary: var(--dtbo-accent);
+  --bs-border-color: var(--dtbo-border);
+  --bs-form-valid-color: var(--dtbo-accent);
+  --bs-form-valid-border-color: var(--dtbo-accent);
+  --bs-form-invalid-color: var(--dtbo-form-error);
+  --bs-form-invalid-border-color: var(--dtbo-form-error);
+}
+
+/* ==========================================================================
+   1. Base Reset & Typography
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--dtbo-font-body);
+  font-size: var(--dtbo-body-size);
+  line-height: 1.6;
+  color: var(--dtbo-text-body);
+  background-color: var(--dtbo-bg-main);
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+.dtbo-h1,
+.dtbo-h2,
+.dtbo-h3,
+.dtbo-h4 {
+  font-family: var(--dtbo-font-heading);
+  color: var(--dtbo-primary);
+  font-weight: 700;
+  margin-top: 0;
+}
+
+h1,
+.dtbo-h1 {
+  font-size: var(--dtbo-h1-size);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2,
+.dtbo-h2 {
+  font-size: var(--dtbo-h2-size);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+h3,
+.dtbo-h3 {
+  font-size: var(--dtbo-h3-size);
+  line-height: 1.35;
+}
+
+h4,
+.dtbo-h4 {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+p {
+  font-size: var(--dtbo-body-size);
+  line-height: 1.6;
+  color: var(--dtbo-text-body);
+}
+
+a {
+  color: var(--dtbo-accent);
+  transition: color var(--dtbo-transition);
+}
+
+a:hover {
+  color: var(--dtbo-accent-hover);
+}
+
+/* Keyboard Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--dtbo-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2. Accessibility Skip Link
+   ========================================================================== */
+
+.dtbo-skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  padding: 12px 20px;
+  background-color: var(--dtbo-primary);
+  color: var(--dtbo-bg-main);
+  font-family: var(--dtbo-font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 var(--dtbo-radius-btn) 0;
+  transform: translateY(-120%);
+  transition: transform var(--dtbo-transition);
+}
+
+.dtbo-skip-link:focus,
+.dtbo-skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--dtbo-bg-main);
+  outline: 2px solid var(--dtbo-teal-dark-bg);
+  outline-offset: -3px;
+}
+
+/* ==========================================================================
+   3. Section & Prose Utilities
+   ========================================================================== */
+
+.dtbo-section {
+  padding-block: var(--dtbo-section-py-desktop);
+}
+
+.dtbo-section-main {
+  background-color: var(--dtbo-bg-main);
+}
+
+.dtbo-section-alt {
+  background-color: var(--dtbo-bg-alt);
+}
+
+.prose-narrow {
+  max-width: 65ch;
+}
+
+.dtbo-text-accent {
+  color: var(--dtbo-accent);
+}
+
+.dtbo-text-muted {
+  color: var(--dtbo-text-muted);
+}
+
+.dtbo-caption {
+  font-size: var(--dtbo-caption-size);
+  line-height: 1.5;
+  color: var(--dtbo-text-muted);
+}
+
+/* Subpage Header Banner (for Services / About / Contact) */
+.dtbo-page-header {
+  background-color: var(--dtbo-bg-alt);
+  border-bottom: 1px solid var(--dtbo-border);
+  padding-block: 56px;
+}
+
+.dtbo-page-header .breadcrumb {
+  margin-bottom: 16px;
+  font-size: var(--dtbo-caption-size);
+}
+
+.dtbo-page-header .breadcrumb-item a {
+  color: var(--dtbo-text-muted);
+  text-decoration: none;
+}
+
+.dtbo-page-header .breadcrumb-item a:hover {
+  color: var(--dtbo-accent);
+  text-decoration: underline;
+}
+
+.dtbo-page-header .breadcrumb-item.active {
+  color: var(--dtbo-primary);
+  font-weight: 500;
+}
+
+.dtbo-page-header .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--dtbo-text-muted);
+}
+
+/* ==========================================================================
+   4. Eyebrow Pill & Placeholder Tag
+   ========================================================================== */
+
+.dtbo-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--dtbo-radius-pill);
+  background-color: var(--dtbo-soft-tint);
+  color: var(--dtbo-accent);
+  font-family: var(--dtbo-font-body);
+  font-size: var(--dtbo-eyebrow-size);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dtbo-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--dtbo-radius-pill);
+  background-color: var(--dtbo-accent);
+  flex-shrink: 0;
+}
+
+.placeholder-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--dtbo-radius-tag);
+  background-color: var(--dtbo-badge-bg);
+  color: var(--dtbo-badge-text);
+  border: 1px solid var(--dtbo-badge-border);
+  font-family: var(--dtbo-font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   5. Buttons (Classic 8px radius, never full-pill)
+   ========================================================================== */
+
+.btn-dtbo-primary,
+.btn-dtbo-outline,
+.btn-dtbo-light,
+.btn-dtbo-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--dtbo-radius-btn);
+  font-family: var(--dtbo-font-body);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dtbo-transition),
+    border-color var(--dtbo-transition),
+    color var(--dtbo-transition),
+    box-shadow var(--dtbo-transition),
+    transform var(--dtbo-transition);
+}
+
+.btn-dtbo-primary i,
+.btn-dtbo-outline i,
+.btn-dtbo-light i,
+.btn-dtbo-outline-light i {
+  transition: transform var(--dtbo-transition);
+}
+
+.btn-dtbo-primary:hover i,
+.btn-dtbo-outline:hover i,
+.btn-dtbo-light:hover i,
+.btn-dtbo-outline-light:hover i {
+  transform: translateX(2px);
+}
+
+.btn-dtbo-primary {
+  background-color: var(--dtbo-accent);
+  border: 1.5px solid var(--dtbo-accent);
+  color: var(--dtbo-bg-main);
+}
+
+.btn-dtbo-primary:hover,
+.btn-dtbo-primary:active {
+  background-color: var(--dtbo-accent-hover);
+  border-color: var(--dtbo-accent-hover);
+  color: var(--dtbo-bg-main);
+  transform: translateY(-1px);
+  box-shadow: var(--dtbo-shadow-btn-primary);
+}
+
+.btn-dtbo-outline {
+  background-color: transparent;
+  border: 1.5px solid var(--dtbo-primary);
+  color: var(--dtbo-primary);
+}
+
+.btn-dtbo-outline:hover,
+.btn-dtbo-outline:active {
+  background-color: var(--dtbo-primary);
+  border-color: var(--dtbo-primary);
+  color: var(--dtbo-bg-main);
+  transform: translateY(-1px);
+}
+
+.btn-dtbo-light {
+  background-color: var(--dtbo-bg-main);
+  border: 1.5px solid var(--dtbo-bg-main);
+  color: var(--dtbo-primary);
+}
+
+.btn-dtbo-light:hover,
+.btn-dtbo-light:active {
+  background-color: var(--dtbo-soft-tint);
+  border-color: var(--dtbo-soft-tint);
+  color: var(--dtbo-primary);
+  transform: translateY(-1px);
+}
+
+.btn-dtbo-outline-light {
+  background-color: transparent;
+  border: 1.5px solid var(--dtbo-btn-outline-light-border);
+  color: var(--dtbo-bg-main);
+}
+
+.btn-dtbo-outline-light:hover,
+.btn-dtbo-outline-light:active {
+  background-color: var(--dtbo-btn-outline-light-hover-bg);
+  border-color: var(--dtbo-bg-main);
+  color: var(--dtbo-bg-main);
+  transform: translateY(-1px);
+}
+
+.btn-dtbo-light:focus-visible,
+.btn-dtbo-outline-light:focus-visible {
+  outline: 2px solid var(--dtbo-footer-icon-tint);
+  outline-offset: 2px;
+}
+
+.btn-dtbo-sm {
+  padding: 9px 18px;
+  font-size: 0.875rem; /* 14px */
+}
+
+.dtbo-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   6. Common Header / Sticky Navbar
+   ========================================================================== */
+
+.dtbo-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  width: 100%;
+}
+
+.dtbo-navbar {
+  background-color: var(--dtbo-bg-main);
+  border-bottom: 1px solid var(--dtbo-border);
+  min-height: var(--dtbo-navbar-height);
+  padding-block: 10px;
+  transition: box-shadow var(--dtbo-transition), border-color var(--dtbo-transition);
+}
+
+.dtbo-navbar.scrolled {
+  box-shadow: var(--dtbo-shadow-header);
+  border-bottom-color: var(--dtbo-border);
+}
+
+.dtbo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding-block: 2px;
+  flex-shrink: 0;
+}
+
+.dtbo-brand:hover .dtbo-brand-wordmark {
+  color: var(--dtbo-accent);
+}
+
+.dtbo-brand-mark {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.dtbo-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.dtbo-brand-wordmark {
+  font-family: var(--dtbo-font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--dtbo-primary);
+  transition: color var(--dtbo-transition);
+}
+
+.dtbo-brand-subtitle {
+  font-family: var(--dtbo-font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--dtbo-text-muted);
+  margin-top: 2px;
+}
+
+.dtbo-navbar-toggler {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dtbo-border);
+  border-radius: var(--dtbo-radius-input);
+  background-color: var(--dtbo-bg-main);
+  color: var(--dtbo-primary);
+}
+
+.dtbo-navbar-toggler:hover {
+  background-color: var(--dtbo-soft-tint);
+  border-color: var(--dtbo-border-hover);
+}
+
+.dtbo-navbar-toggler:focus-visible {
+  outline: 2px solid var(--dtbo-accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.dtbo-navbar-toggler .navbar-toggler-icon {
+  width: 22px;
+  height: 22px;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%231E2428' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.dtbo-nav-list {
+  gap: 4px;
+}
+
+.dtbo-navbar .nav-link {
+  font-family: var(--dtbo-font-body);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 500;
+  color: var(--dtbo-text-body);
+  padding: 8px 12px;
+  border-radius: var(--dtbo-radius-input);
+  position: relative;
+  transition:
+    color var(--dtbo-transition),
+    background-color var(--dtbo-transition);
+}
+
+.dtbo-navbar .nav-link:hover {
+  color: var(--dtbo-accent);
+  background-color: var(--dtbo-soft-tint);
+}
+
+.dtbo-navbar .nav-link.active {
+  color: var(--dtbo-accent);
+  font-weight: 600;
+}
+
+/* Desktop underline active indicator (>= 992px) */
+@media (min-width: 992px) {
+  .dtbo-navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    height: 2px;
+    background-color: var(--dtbo-accent);
+    border-radius: var(--dtbo-radius-pill);
+  }
+
+  .dtbo-nav-cta {
+    margin-left: 12px;
+  }
+}
+
+/* Mobile collapse drawer (< 992px) */
+@media (max-width: 991.98px) {
+  .dtbo-navbar .navbar-collapse {
+    margin-top: 12px;
+    padding-top: 14px;
+    padding-bottom: 10px;
+    border-top: 1px solid var(--dtbo-border);
+  }
+
+  .dtbo-navbar .nav-link {
+    padding: 10px 14px;
+  }
+
+  .dtbo-navbar .nav-link.active {
+    background-color: var(--dtbo-soft-tint);
+  }
+
+  .dtbo-nav-cta {
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  .dtbo-nav-cta .btn-dtbo-primary {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   7. Cards & Icon Box
+   ========================================================================== */
+
+.dtbo-card {
+  background-color: var(--dtbo-bg-main);
+  border: 1px solid var(--dtbo-border);
+  border-radius: var(--dtbo-radius-card);
+  padding: var(--dtbo-card-p-desktop);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+  transition:
+    border-color var(--dtbo-transition),
+    transform var(--dtbo-transition),
+    box-shadow var(--dtbo-transition);
+}
+
+.dtbo-card:hover {
+  border-color: var(--dtbo-border-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--dtbo-shadow-card-hover);
+}
+
+.dtbo-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dtbo-accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  width: fit-content;
+  transition: color var(--dtbo-transition);
+}
+
+.dtbo-card-link i {
+  transition: transform var(--dtbo-transition);
+}
+
+.dtbo-card-link:hover {
+  color: var(--dtbo-accent-hover);
+}
+
+.dtbo-card-link:hover i {
+  transform: translateX(3px);
+}
+
+.dtbo-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--dtbo-radius-icon);
+  background-color: var(--dtbo-soft-tint);
+  color: var(--dtbo-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.375rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   8. Reusable Form & Accordion Utilities (for About & Contact pages)
+   ========================================================================== */
+
+.dtbo-form-label {
+  font-family: var(--dtbo-font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--dtbo-primary);
+  margin-bottom: 6px;
+}
+
+.dtbo-input,
+.form-control,
+.form-select {
+  border: 1px solid var(--dtbo-border);
+  border-radius: var(--dtbo-radius-input);
+  padding: 11px 14px;
+  font-family: var(--dtbo-font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--dtbo-text-body);
+  background-color: var(--dtbo-bg-main);
+  transition:
+    border-color var(--dtbo-transition),
+    box-shadow var(--dtbo-transition);
+}
+
+.dtbo-input::placeholder,
+.form-control::placeholder {
+  color: var(--dtbo-text-muted);
+}
+
+.dtbo-input:focus,
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--dtbo-accent);
+  box-shadow: 0 0 0 3px var(--dtbo-focus-ring-accent);
+  outline: none;
+}
+
+.dtbo-input.is-invalid,
+.form-control.is-invalid,
+.form-select.is-invalid,
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid {
+  border-color: var(--dtbo-form-error);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23B42318'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23B42318' stroke='none'/%3e%3c/svg%3e");
+}
+
+.dtbo-input.is-invalid:focus,
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus,
+.was-validated .form-control:invalid:focus,
+.was-validated .form-select:invalid:focus {
+  border-color: var(--dtbo-form-error);
+  box-shadow: 0 0 0 3px var(--dtbo-focus-ring-error);
+}
+
+.dtbo-input.is-valid,
+.form-control.is-valid,
+.form-select.is-valid,
+.was-validated .form-control:valid,
+.was-validated .form-select:valid {
+  border-color: var(--dtbo-accent);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%232C5F66' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+}
+
+.dtbo-input.is-valid:focus,
+.form-control.is-valid:focus,
+.form-select.is-valid:focus,
+.was-validated .form-control:valid:focus,
+.was-validated .form-select:valid:focus {
+  border-color: var(--dtbo-accent);
+  box-shadow: 0 0 0 3px var(--dtbo-focus-ring-accent);
+}
+
+.invalid-feedback,
+.dtbo-form-error {
+  color: var(--dtbo-form-error);
+  font-size: var(--dtbo-caption-size);
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.valid-feedback,
+.dtbo-form-success {
+  color: var(--dtbo-accent);
+  font-size: var(--dtbo-caption-size);
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* FAQ Accordion */
+.dtbo-accordion .accordion-item {
+  background-color: var(--dtbo-bg-main);
+  border: 1px solid var(--dtbo-border);
+  border-radius: var(--dtbo-radius-btn);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.dtbo-accordion .accordion-item:last-child {
+  margin-bottom: 0;
+}
+
+.dtbo-accordion .accordion-button {
+  font-family: var(--dtbo-font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--dtbo-primary);
+  background-color: var(--dtbo-bg-main);
+  padding: 18px 20px;
+  box-shadow: none;
+  transition:
+    background-color var(--dtbo-transition),
+    color var(--dtbo-transition);
+}
+
+.dtbo-accordion .accordion-button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2352595E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.dtbo-accordion .accordion-button:not(.collapsed) {
+  background-color: var(--dtbo-soft-tint);
+  color: var(--dtbo-primary);
+  box-shadow: inset 0 -1px 0 var(--dtbo-border);
+}
+
+.dtbo-accordion .accordion-button:not(.collapsed)::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232C5F66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.dtbo-accordion .accordion-button:focus-visible {
+  outline: 2px solid var(--dtbo-accent);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.dtbo-accordion .accordion-body {
+  padding: 18px 20px;
+  color: var(--dtbo-text-body);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   9. Common Footer (Espresso Charcoal #1E2428)
+   ========================================================================== */
+
+.dtbo-footer {
+  background-color: var(--dtbo-primary);
+  color: var(--dtbo-footer-text);
+  padding-top: 64px;
+  padding-bottom: 28px;
+}
+
+.dtbo-footer .dtbo-brand-wordmark {
+  color: var(--dtbo-bg-main);
+}
+
+.dtbo-footer .dtbo-brand-subtitle {
+  color: var(--dtbo-footer-muted);
+}
+
+.dtbo-footer-tagline {
+  color: var(--dtbo-footer-text);
+  font-size: var(--dtbo-caption-size);
+  line-height: 1.6;
+  margin-top: 16px;
+  margin-bottom: 20px;
+  max-width: 34ch;
+}
+
+.dtbo-social-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dtbo-social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--dtbo-radius-pill);
+  border: 1px solid var(--dtbo-footer-social-border);
+  color: var(--dtbo-footer-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition:
+    color var(--dtbo-transition),
+    border-color var(--dtbo-transition),
+    transform var(--dtbo-transition);
+}
+
+.dtbo-social-link:hover {
+  color: var(--dtbo-footer-icon-tint);
+  border-color: var(--dtbo-footer-icon-tint);
+  transform: translateY(-1px);
+}
+
+.dtbo-footer a:focus-visible {
+  outline: 2px solid var(--dtbo-footer-icon-tint);
+  outline-offset: 2px;
+}
+
+.dtbo-footer-heading {
+  font-family: var(--dtbo-font-heading);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--dtbo-bg-main);
+  letter-spacing: 0.01em;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dtbo-footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dtbo-footer-link {
+  color: var(--dtbo-footer-text);
+  font-size: var(--dtbo-caption-size);
+  line-height: 1.5;
+  text-decoration: none;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--dtbo-transition);
+}
+
+.dtbo-footer-link:hover {
+  color: var(--dtbo-footer-icon-tint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dtbo-footer-marker {
+  font-size: 0.75rem;
+  color: var(--dtbo-footer-muted);
+  white-space: nowrap;
+}
+
+.dtbo-footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--dtbo-footer-text);
+  font-size: var(--dtbo-caption-size);
+  line-height: 1.5;
+}
+
+.dtbo-footer-contact-item i {
+  color: var(--dtbo-footer-icon-tint);
+  font-size: 1rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.dtbo-footer-bottom {
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid var(--dtbo-footer-divider);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.dtbo-footer-bottom p {
+  font-size: var(--dtbo-caption-size);
+  color: var(--dtbo-footer-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   10. Responsive Adjustments & Reduced Motion
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+  .dtbo-section {
+    padding-block: var(--dtbo-section-py-mobile);
+  }
+
+  .dtbo-page-header {
+    padding-block: 40px;
+  }
+
+  .dtbo-card {
+    padding: var(--dtbo-card-p-mobile);
+  }
+
+  .dtbo-footer {
+    padding-top: 48px;
+  }
+
+  .dtbo-footer-bottom {
+    margin-top: 36px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dtbo-btn-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dtbo-btn-group .btn-dtbo-primary,
+  .dtbo-btn-group .btn-dtbo-outline,
+  .dtbo-btn-group .btn-dtbo-light,
+  .dtbo-btn-group .btn-dtbo-outline-light {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
