@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore service details, features and delivery approach from DTBO Pvt. Ltd.">
+  <title>Service Details | DTBO Pvt. Ltd.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Shared stylesheet from the DTBO prototype -->
+  <link rel="stylesheet" href="css/common.css">
+
+  <style>
+    :root {
+      --dtbo-ink: #1E2428;
+      --dtbo-teal: #2C5F66;
+      --dtbo-teal-light: #6EA3AA;
+      --dtbo-mist: #EDF2F3;
+      --dtbo-paper: #F6F5F2;
+      --dtbo-line: #DFE0DC;
+      --dtbo-muted: #687176;
+      --dtbo-white: #FFFFFF;
+      --dtbo-radius: 18px;
+      --dtbo-shadow: 0 16px 42px rgba(30, 36, 40, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { color: var(--dtbo-ink); background: var(--dtbo-white); font-family: "Inter", sans-serif; }
+    h1, h2, h3, h4 { font-family: "Plus Jakarta Sans", sans-serif; }
+    a { text-underline-offset: 4px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 9999;
+      padding: 10px 14px; color: var(--dtbo-ink); background: #fff;
+      border: 2px solid var(--dtbo-teal); border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; }
+
+    .detail-hero {
+      position: relative; overflow: hidden; padding: 66px 0 76px;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(110,163,170,.20), transparent 28%),
+        linear-gradient(135deg, #F6F5F2 0%, #EDF2F3 100%);
+      border-bottom: 1px solid var(--dtbo-line);
+    }
+    .detail-hero::after {
+      content: ""; position: absolute; width: 350px; height: 350px;
+      right: -125px; bottom: -220px; border: 1px solid rgba(44,95,102,.18);
+      border-radius: 50%; box-shadow: 0 0 0 36px rgba(44,95,102,.035), 0 0 0 72px rgba(44,95,102,.025);
+      pointer-events: none;
+    }
+    .detail-hero-inner { position: relative; z-index: 1; }
+    .detail-breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+      margin-bottom: 28px; color: #778187; font-size: .86rem;
+    }
+    .detail-breadcrumb a { color: var(--dtbo-teal); text-decoration: none; }
+    .detail-breadcrumb a:hover { text-decoration: underline; }
+    .detail-eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; margin-bottom: 18px;
+      color: var(--dtbo-teal); font-size: .78rem; font-weight: 700;
+      letter-spacing: .11em; text-transform: uppercase;
+    }
+    .detail-eyebrow::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--dtbo-teal-light); box-shadow: 0 0 0 5px rgba(110,163,170,.15);
+    }
+    .detail-hero h1 {
+      max-width: 780px; margin: 0 0 18px; font-size: clamp(2.35rem, 5vw, 4rem);
+      line-height: 1.12; font-weight: 800; letter-spacing: -.045em;
+    }
+    .detail-hero h1 span { color: var(--dtbo-teal); }
+    .detail-hero-copy { max-width: 690px; color: #596368; font-size: 1.04rem; line-height: 1.85; }
+    .detail-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .detail-placeholder-note {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+      padding: 9px 13px; color: #536166; background: rgba(255,255,255,.72);
+      border: 1px solid rgba(44,95,102,.12); border-radius: 999px; font-size: .8rem;
+    }
+
+    .detail-section { padding: 78px 0; }
+    .detail-section.soft { background: var(--dtbo-paper); }
+    .section-kicker {
+      display: inline-block; margin-bottom: 12px; color: var(--dtbo-teal);
+      font-size: .77rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .section-heading {
+      margin-bottom: 15px; font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+      font-weight: 800; letter-spacing: -.035em;
+    }
+    .section-intro { max-width: 720px; margin-bottom: 36px; color: var(--dtbo-muted); line-height: 1.85; }
+
+    .overview-panel {
+      height: 100%; padding: 34px; background: #fff;
+      border: 1px solid var(--dtbo-line); border-radius: var(--dtbo-radius);
+      box-shadow: 0 5px 20px rgba(30,36,40,.035);
+    }
+    .overview-panel p { margin: 0; color: var(--dtbo-muted); line-height: 1.9; }
+    .overview-icon {
+      display: grid; width: 58px; height: 58px; margin-bottom: 24px;
+      place-items: center; color: var(--dtbo-teal); background: var(--dtbo-mist);
+      border-radius: 16px; font-size: 1.55rem;
+    }
+    .overview-panel h2 { margin-bottom: 15px; font-size: 1.45rem; font-weight: 800; }
+
+    .feature-card {
+      height: 100%; padding: 25px; background: #fff;
+      border: 1px solid var(--dtbo-line); border-radius: 15px;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .feature-card:hover { transform: translateY(-5px); border-color: rgba(44,95,102,.35); box-shadow: var(--dtbo-shadow); }
+    .feature-icon {
+      display: grid; width: 44px; height: 44px; margin-bottom: 18px;
+      place-items: center; color: var(--dtbo-teal); background: var(--dtbo-mist);
+      border-radius: 12px; font-size: 1.15rem;
+    }
+    .feature-card h3 { margin-bottom: 9px; font-size: 1.02rem; font-weight: 800; }
+    .feature-card p { margin: 0; color: var(--dtbo-muted); font-size: .9rem; line-height: 1.75; }
+
+    .process-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .process-card { padding: 25px 22px; background: #fff; border: 1px solid var(--dtbo-line); border-radius: 15px; }
+    .process-count {
+      display: grid; width: 39px; height: 39px; margin-bottom: 19px;
+      place-items: center; color: #fff; background: var(--dtbo-teal);
+      border-radius: 11px; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800;
+    }
+    .process-card h3 { margin-bottom: 9px; font-size: 1rem; font-weight: 800; }
+    .process-card p { margin: 0; color: var(--dtbo-muted); font-size: .87rem; line-height: 1.75; }
+
+    .detail-cta {
+      position: relative; overflow: hidden; padding: 48px;
+      color: #fff; background: var(--dtbo-ink); border-radius: 20px;
+    }
+    .detail-cta::before, .detail-cta::after {
+      content: ""; position: absolute; border: 1px solid rgba(158,196,201,.22);
+      border-radius: 50%; pointer-events: none;
+    }
+    .detail-cta::before { width: 300px; height: 300px; right: -70px; top: -180px; }
+    .detail-cta::after { width: 220px; height: 220px; right: -30px; top: -140px; }
+    .detail-cta-content { position: relative; z-index: 1; }
+    .detail-cta h2 { color: #fff; max-width: 620px; margin-bottom: 13px; font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 800; }
+    .detail-cta p { max-width: 620px; margin: 0; color: #C5D0D1; line-height: 1.8; }
+    .detail-cta .btn-light {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 20px; color: var(--dtbo-ink); background: #fff;
+      border: 1px solid #fff; border-radius: 8px; font-weight: 700;
+    }
+    .detail-cta .btn-light:hover { color: #fff; background: transparent; }
+
+    .back-services {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 30px;
+      color: var(--dtbo-teal); font-size: .9rem; font-weight: 700; text-decoration: none;
+    }
+    .back-services:hover { color: var(--dtbo-ink); }
+    .detail-note { margin-top: 22px; color: #7B8589; font-size: .78rem; line-height: 1.65; }
+
+    @media (max-width: 991.98px) {
+      .detail-hero { padding: 58px 0 62px; }
+      .process-list { grid-template-columns: repeat(2, 1fr); }
+      .detail-cta { padding: 38px; }
+    }
+    @media (max-width: 575.98px) {
+      .detail-hero { padding: 48px 0; }
+      .detail-section { padding: 58px 0; }
+      .overview-panel { padding: 25px; }
+      .process-list { grid-template-columns: 1fr; }
+      .detail-cta { padding: 29px 23px; }
+      .detail-cta .btn-light { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Shared DTBO header: keep consistent with index.html and services.html -->
+  <header class="dtbo-site-header">
+    <nav class="navbar navbar-expand-lg dtbo-navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="dtbo-brand" href="index.html" aria-label="DTBO Home">
+          <svg class="dtbo-brand-mark" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#1E2428"/>
+            <path d="M10.5 9.5H16.5C21.747 9.5 26 13.306 26 18C26 22.694 21.747 26.5 16.5 26.5H10.5V9.5Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="18" r="2.4" fill="#6EA3AA"/>
+          </svg>
+          <span class="dtbo-brand-text">
+            <span class="dtbo-brand-wordmark">DTBO</span>
+            <span class="dtbo-brand-subtitle">Develop The Best One</span>
+          </span>
+        </a>
+
+        <button class="navbar-toggler dtbo-navbar-toggler" type="button"
+          data-bs-toggle="collapse" data-bs-target="#dtboNavbarNav"
+          aria-controls="dtboNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="dtboNavbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center dtbo-nav-list">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item dtbo-nav-cta">
+              <a class="btn-dtbo-primary btn-dtbo-sm" href="contact.html">Get a Quote <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Dynamic service hero: content is selected by ?service=1, 2, 3 or 4 -->
+    <section class="detail-hero" aria-labelledby="service-title">
+      <div class="container detail-hero-inner">
+        <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          <a href="services.html">Services</a>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          <span id="breadcrumb-service" aria-current="page">Service Details</span>
+        </nav>
+
+        <span class="detail-eyebrow">DTBO Pvt. Ltd. · Service Details</span>
+        <h1 id="service-title">Service <span>Details</span></h1>
+        <p class="detail-hero-copy" id="service-intro">
+          Explore the overview, features and proposed delivery approach for this service.
+        </p>
+        <div class="detail-hero-actions">
+          <a href="contact.html" class="btn-dtbo-primary">Enquire About This Service <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <a href="#service-overview" class="btn-dtbo-outline">View Details <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+        </div>
+        <div class="detail-placeholder-note">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          Prototype content · Awaiting DTBO-approved service information
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="detail-section" id="service-overview" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <span class="section-kicker">Service Overview</span>
+            <h2 class="section-heading" id="overview-heading">A clear understanding of the work.</h2>
+            <p class="section-intro mb-0">
+              This section explains the purpose and scope of the selected service. Replace this sample copy with the final description supplied or approved by DTBO.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="overview-panel">
+              <div class="overview-icon"><i class="bi bi-layers" id="overview-icon" aria-hidden="true"></i></div>
+              <h2 id="overview-title">About this service</h2>
+              <p id="overview-description">
+                This is editable prototype content. It provides a simple explanation of the service, the type of requirement it may address and the value a client can expect from a well-defined engagement.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="detail-section soft" aria-labelledby="features-heading">
+      <div class="container">
+        <span class="section-kicker">What Is Included</span>
+        <h2 class="section-heading" id="features-heading">Key Features & Focus Areas</h2>
+        <p class="section-intro" id="features-intro">
+          A sample set of capabilities for this service. Final features should be confirmed against the approved service scope.
+        </p>
+        <div class="row g-4" id="features-container">
+          <!-- Feature cards are inserted by services-detail.js below. -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="detail-section" aria-labelledby="process-heading">
+      <div class="container">
+        <span class="section-kicker">Our Approach</span>
+        <h2 class="section-heading" id="process-heading">A structured process, step by step.</h2>
+        <p class="section-intro">
+          The following is a proposed process for explaining how a service engagement can move from an initial discussion to review and delivery.
+        </p>
+        <div class="process-list">
+          <article class="process-card">
+            <div class="process-count">01</div>
+            <h3>Understand</h3>
+            <p>Discuss the requirement, goals, constraints and expected outcome.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-count">02</div>
+            <h3>Plan</h3>
+            <p>Agree on the scope, approach, responsibilities and milestones.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-count">03</div>
+            <h3>Execute</h3>
+            <p>Complete the agreed work with progress updates and review points.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-count">04</div>
+            <h3>Review</h3>
+            <p>Review the output, collect feedback and confirm next steps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enquiry CTA -->
+    <section class="detail-section soft" aria-labelledby="detail-cta-heading">
+      <div class="container">
+        <div class="detail-cta">
+          <div class="row align-items-center g-4 detail-cta-content">
+            <div class="col-lg-8">
+              <span class="detail-eyebrow" style="color:#9EC4C9;">Next Step</span>
+              <h2 id="detail-cta-heading">Let's discuss your requirements.</h2>
+              <p>Contact the DTBO team to share your project goals and ask about this service.</p>
+            </div>
+            <div class="col-lg-4 d-flex justify-content-lg-end">
+              <a href="contact.html" class="btn btn-light">Send an Enquiry <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <a href="services.html" class="back-services">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to all services
+        </a>
+        <p class="detail-note">
+          Prototype notice: Service titles, descriptions, features and process text are illustrative placeholders. Do not publish as official DTBO claims until reviewed and approved by the client.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared DTBO footer: keep consistent with index.html and services.html -->
+  <footer class="dtbo-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <a class="dtbo-brand" href="index.html">
+            <svg class="dtbo-brand-mark" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x=".5" y=".5" width="35" height="35" rx="7.5" fill="#14191C" stroke="rgba(255,255,255,.22)"/>
+              <path d="M10.5 9.5H16.5C21.747 9.5 26 13.306 26 18C26 22.694 21.747 26.5 16.5 26.5H10.5V9.5Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="17.5" cy="18" r="2.4" fill="#6EA3AA"/>
+            </svg>
+            <span class="dtbo-brand-text">
+              <span class="dtbo-brand-wordmark">DTBO</span>
+              <span class="dtbo-brand-subtitle">Develop The Best One</span>
+            </span>
+          </a>
+          <p class="dtbo-footer-tagline">
+            Develop The Best One.<br>
+            Frontend prototype preview — service and contact information is placeholder content.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-6 col-lg-2 offset-lg-1">
+          <h2 class="dtbo-footer-heading">Quick Links</h2>
+          <ul class="dtbo-footer-list">
+            <li><a href="index.html" class="dtbo-footer-link">Home</a></li>
+            <li><a href="services.html" class="dtbo-footer-link">Services</a></li>
+            <li><a href="about.html" class="dtbo-footer-link">About Us</a></li>
+            <li><a href="contact.html" class="dtbo-footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-6 col-lg-2">
+          <h2 class="dtbo-footer-heading">Services</h2>
+          <ul class="dtbo-footer-list">
+            <li><a href="service-detail.html?service=1" class="dtbo-footer-link">Service Title 1</a></li>
+            <li><a href="service-detail.html?service=2" class="dtbo-footer-link">Service Title 2</a></li>
+            <li><a href="service-detail.html?service=3" class="dtbo-footer-link">Service Title 3</a></li>
+            <li><a href="service-detail.html?service=4" class="dtbo-footer-link">Service Title 4</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <h2 class="dtbo-footer-heading">Contact <span class="placeholder-tag">Placeholder</span></h2>
+          <ul class="dtbo-footer-list">
+            <li class="dtbo-footer-contact-item"><i class="bi bi-envelope" aria-hidden="true"></i><span>info@example-dtbo.com</span></li>
+            <li class="dtbo-footer-contact-item"><i class="bi bi-telephone" aria-hidden="true"></i><span>+91 00000 00000</span></li>
+            <li class="dtbo-footer-contact-item"><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Office Address Placeholder, City, State</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dtbo-footer-bottom">
+        <p>© <span id="currentYear">2026</span> DTBO Pvt. Ltd. All rights reserved.</p>
+        <p>Prototype preview — placeholder content only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    /*
+      Prototype service data.
+      Replace these labels and descriptions only after DTBO approves its official
+      service catalogue. The same detail-page layout is reused for all services.
+    */
+    const serviceData = {
+      "1": {
+        title: "Service Title 1",
+        intro: "A concise introduction to the first representative DTBO service. Replace this text with client-approved positioning and service information.",
+        overviewTitle: "An overview of Service 1",
+        overview: "This placeholder overview explains the purpose of the selected service, the type of business requirement it may address and the expected project outcome. Update this section with DTBO's approved scope, deliverables and client value.",
+        icon: "bi-window-stack",
+        featuresIntro: "Illustrative focus areas for Service 1. Confirm the actual scope with DTBO before publishing.",
+        features: [
+          ["Clear Requirement Planning", "Start with a shared understanding of the requirement, objectives and expected deliverables.", "bi-list-check"],
+          ["Structured Execution", "Organize the work into manageable activities with clear ownership and milestones.", "bi-diagram-3"],
+          ["Review & Quality Checks", "Use agreed review points to check progress, consistency and completion.", "bi-shield-check"]
+        ]
+      },
+      "2": {
+        title: "Service Title 2",
+        intro: "A concise introduction to the second representative DTBO service. Replace this text with client-approved positioning and service information.",
+        overviewTitle: "An overview of Service 2",
+        overview: "This placeholder overview describes a coordinated service workflow, from understanding the initial requirement to completing the agreed work. Replace it with verified information about DTBO's actual service and deliverables.",
+        icon: "bi-diagram-3",
+        featuresIntro: "Illustrative focus areas for Service 2. Confirm the actual scope with DTBO before publishing.",
+        features: [
+          ["Collaborative Workflow", "Keep stakeholders aligned through clear communication and agreed responsibilities.", "bi-people"],
+          ["Milestone Tracking", "Break the work into stages so progress and pending tasks remain visible.", "bi-calendar-check"],
+          ["Practical Handover", "Document completed work and communicate relevant next steps.", "bi-folder-check"]
+        ]
+      },
+      "3": {
+        title: "Service Title 3",
+        intro: "A concise introduction to the third representative DTBO service. Replace this text with client-approved positioning and service information.",
+        overviewTitle: "An overview of Service 3",
+        overview: "This placeholder overview focuses on review and quality-oriented work. Use the final client-approved copy to explain the actual methods, standards, scope and outcomes associated with this service.",
+        icon: "bi-shield-check",
+        featuresIntro: "Illustrative focus areas for Service 3. Confirm the actual scope with DTBO before publishing.",
+        features: [
+          ["Defined Quality Criteria", "Agree on practical acceptance criteria before work is considered complete.", "bi-clipboard2-check"],
+          ["Consistent Reviews", "Review deliverables against the agreed requirements and project expectations.", "bi-search"],
+          ["Feedback Management", "Record feedback clearly and track the agreed improvements.", "bi-chat-square-text"]
+        ]
+      },
+      "4": {
+        title: "Service Title 4",
+        intro: "A concise introduction to the fourth representative DTBO service. Replace this text with client-approved positioning and service information.",
+        overviewTitle: "An overview of Service 4",
+        overview: "This placeholder overview describes a service focused on continued guidance and evolving requirements. Replace it with verified details about DTBO's actual support model, service boundaries and deliverables.",
+        icon: "bi-graph-up-arrow",
+        featuresIntro: "Illustrative focus areas for Service 4. Confirm the actual scope with DTBO before publishing.",
+        features: [
+          ["Ongoing Communication", "Maintain a clear channel for questions, updates and agreed follow-up activities.", "bi-chat-dots"],
+          ["Adaptable Planning", "Review changing requirements and agree on any necessary scope adjustments.", "bi-sliders"],
+          ["Continuous Improvement", "Identify practical improvements based on feedback and review outcomes.", "bi-arrow-repeat"]
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = params.get("service") || "1";
+    const selectedService = serviceData[requestedService] || serviceData["1"];
+
+    document.title = selectedService.title + " | DTBO Pvt. Ltd.";
+
+    document.getElementById("service-title").innerHTML =
+      selectedService.title.replace(/(Title\\s*\\d+)/i, "<span>$1</span>");
+    document.getElementById("breadcrumb-service").textContent = selectedService.title;
+    document.getElementById("service-intro").textContent = selectedService.intro;
+    document.getElementById("overview-title").textContent = selectedService.overviewTitle;
+    document.getElementById("overview-description").textContent = selectedService.overview;
+    document.getElementById("features-intro").textContent = selectedService.featuresIntro;
+    document.getElementById("overview-icon").className = "bi " + selectedService.icon;
+
+    const featuresContainer = document.getElementById("features-container");
+    selectedService.features.forEach((feature) => {
+      const column = document.createElement("div");
+      column.className = "col-12 col-md-6 col-lg-4";
+
+      const card = document.createElement("article");
+      card.className = "feature-card";
+
+      const icon = document.createElement("div");
+      icon.className = "feature-icon";
+      const iconElement = document.createElement("i");
+      iconElement.className = "bi " + feature[2];
+      iconElement.setAttribute("aria-hidden", "true");
+      icon.appendChild(iconElement);
+
+      const heading = document.createElement("h3");
+      heading.textContent = feature[0];
+
+      const description = document.createElement("p");
+      description.textContent = feature[1];
+
+      card.append(icon, heading, description);
+      column.appendChild(card);
+      featuresContainer.appendChild(column);
+    });
+
+    const yearElement = document.getElementById("currentYear");
+    if (yearElement) yearElement.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
