@@ -1,0 +1,82 @@
+/* =====================================
+   DTBO CONTACT PAGE
+===================================== */
+
+#contact-form {
+    scroll-margin-top: 100px;
+}
+
+/* Contact cards */
+
+#main-content .dtbo-card {
+    border-radius: 12px;
+}
+
+#main-content .dtbo-card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+}
+
+/* Contact links */
+
+#main-content .dtbo-card a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+#main-content .dtbo-card a:hover {
+    text-decoration: underline;
+}
+
+/* Form */
+
+#dtboContactForm .form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+#dtboContactForm .form-control,
+#dtboContactForm .form-select {
+    min-height: 48px;
+    border: 1px solid #dce2e5;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+}
+
+#dtboContactForm textarea.form-control {
+    min-height: 140px;
+    resize: vertical;
+}
+
+#dtboContactForm .form-control:focus,
+#dtboContactForm .form-select:focus {
+    border-color: #6EA3AA;
+    box-shadow: 0 0 0 3px rgba(110, 163, 170, 0.15);
+}
+
+#dtboContactForm button {
+    min-height: 48px;
+}
+
+/* Form feedback */
+
+#formMessage {
+    font-weight: 600;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 767px) {
+
+    #main-content .dtbo-card {
+        padding: 24px !important;
+    }
+
+    #contact-form {
+        scroll-margin-top: 80px;
+    }
+
+}
