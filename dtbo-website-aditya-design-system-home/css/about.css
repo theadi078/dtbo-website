@@ -1,0 +1,234 @@
+/* ==========================================================
+   DTBO Pvt. Ltd. — About Page Styles
+   Design: Architectural Minimal
+   Uses shared variables and utilities from common.css
+   ========================================================== */
+
+
+/* ---------- About Page Header ---------- */
+
+.dtbo-page-header {
+    padding: 72px 0 64px;
+    background: var(--dtbo-bg-alt);
+    border-bottom: 1px solid var(--dtbo-border);
+}
+
+.dtbo-page-header h1 {
+    max-width: 850px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.2;
+    color: var(--dtbo-primary);
+}
+
+.dtbo-page-header p {
+    color: var(--dtbo-text-muted);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+
+/* ---------- About Visual ---------- */
+
+.dtbo-about-visual {
+    min-height: 370px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow: hidden;
+    position: relative;
+    background:
+        linear-gradient(135deg, #EDF2F3 0%, #DCE8E9 100%);
+    border: 1px solid var(--dtbo-border);
+    border-radius: 18px;
+}
+
+.dtbo-about-visual::before,
+.dtbo-about-visual::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(44, 95, 102, 0.15);
+    border-radius: 50%;
+}
+
+.dtbo-about-visual::before {
+    width: 280px;
+    height: 280px;
+}
+
+.dtbo-about-visual::after {
+    width: 220px;
+    height: 220px;
+}
+
+.dtbo-about-visual-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.dtbo-about-visual-content > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 22px;
+    border-radius: 18px;
+    background: var(--dtbo-primary);
+    color: #FFFFFF;
+    font-size: 2.3rem;
+}
+
+.dtbo-about-visual-content h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--dtbo-primary);
+    margin-bottom: 8px;
+}
+
+.dtbo-about-visual-content p {
+    color: var(--dtbo-accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.dtbo-about-visual-content span {
+    font-size: 0.8rem;
+    color: var(--dtbo-text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* ---------- Section Headings ---------- */
+
+.dtbo-section h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    color: var(--dtbo-primary);
+}
+
+.dtbo-section h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    color: var(--dtbo-primary);
+}
+
+.dtbo-section p {
+    line-height: 1.8;
+}
+
+
+/* ---------- Mission, Vision and Values Cards ---------- */
+
+.dtbo-section .dtbo-card {
+    height: 100%;
+    border: 1px solid var(--dtbo-border);
+    border-radius: 14px;
+    background: var(--dtbo-bg-main);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.dtbo-section .dtbo-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--dtbo-accent);
+    box-shadow: 0 12px 30px rgba(30, 36, 40, 0.08);
+}
+
+
+/* ---------- Icon Boxes ---------- */
+
+.dtbo-section .dtbo-icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: var(--dtbo-soft-tint);
+    color: var(--dtbo-accent);
+    font-size: 1.5rem;
+}
+
+
+/* ---------- Temporary Content Label ---------- */
+
+.dtbo-section .placeholder-tag {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+
+/* ---------- Call to Action ---------- */
+
+.dtbo-about-cta {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.dtbo-about-cta h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.3;
+}
+
+.dtbo-about-cta p {
+    color: var(--dtbo-text-muted);
+}
+
+
+/* ---------- Responsive Design ---------- */
+
+@media (max-width: 991.98px) {
+
+    .dtbo-page-header {
+        padding: 55px 0 48px;
+    }
+
+    .dtbo-about-visual {
+        min-height: 320px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .dtbo-page-header {
+        padding: 40px 0;
+    }
+
+    .dtbo-page-header h1 {
+        font-size: 2rem;
+    }
+
+    .dtbo-about-visual {
+        min-height: 270px;
+        padding: 25px 15px;
+    }
+
+    .dtbo-about-visual::before {
+        width: 220px;
+        height: 220px;
+    }
+
+    .dtbo-about-visual::after {
+        width: 170px;
+        height: 170px;
+    }
+
+    .dtbo-about-visual-content h3 {
+        font-size: 1.5rem;
+    }
+
+    .dtbo-about-cta {
+        padding: 15px 5px;
+    }
+
+}
